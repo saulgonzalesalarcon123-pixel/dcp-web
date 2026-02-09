@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resultados DCP</title>
+</head>
+<body>
+
+<h2>Resultados del Ensayo DCP</h2>
+
+<p><b>CBR promedio:</b> {{promedio}} %</p>
+<p><b>Desviación estándar:</b> {{desviacion}} %</p>
+
+<h3>Gráfico del ensayo</h3>
+
+<img src="/static/grafico.png" width="650">
+
+<h3>Tabla de resultados por golpe</h3>
+
+<table border="1" cellpadding="6" cellspacing="0">
+<tr>
+    <th>Golpe</th>
+    <th>DCPI (mm/golpe)</th>
+    <th>CBR (%)</th>
+</tr>
+
+{% for fila in tabla %}
+<tr>
+    <td>{{ fila[0] }}</td>
+    <td>{{ fila[1] }}</td>
+    <td>{{ fila[2] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br><br>
+<a href="/">Volver</a>
+
+</body>
+</html>

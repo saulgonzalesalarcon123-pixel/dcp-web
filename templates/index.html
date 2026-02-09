@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora Ensayo DCP</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+<h1 class="text-center mb-4">Ensayo DCP - Dynamic Cone Penetrometer</h1>
+
+<!-- INTRODUCCIÓN -->
+<div class="card mb-4">
+<div class="card-body">
+
+<h3>¿Qué es el ensayo DCP?</h3>
+
+<p>
+El Penetrómetro Dinámico de Cono (DCP) es un equipo utilizado para
+evaluar rápidamente la resistencia del suelo y las capas de un
+pavimento mediante la penetración de un cono metálico impulsado
+por golpes de un martillo de masa estandarizada.
+</p>
+
+<p>
+El ensayo permite obtener un perfil continuo de resistencia del
+suelo y estimar parámetros como el CBR para diseño de pavimentos.
+</p>
+
+</div>
+</div>
+
+<!-- PROCEDIMIENTO -->
+<div class="card mb-4">
+<div class="card-body">
+
+<h3>Procedimiento básico del ensayo</h3>
+
+<ol>
+<li>Se selecciona y limpia el punto de ensayo.</li>
+<li>Se coloca el equipo DCP verticalmente sobre el terreno.</li>
+<li>Se registra la profundidad inicial del cono.</li>
+<li>Se aplica el martillo de caída libre y se contabilizan los golpes.</li>
+<li>Después de cada golpe se mide la nueva penetración.</li>
+<li>Se continúa hasta alcanzar la profundidad indicada en la norma tecnica (0 - 2000 mm) o rechazo del suelo.</li>
+<li>Los datos obtenidos permiten calcular el índice DCPI y estimar el CBR.</li>
+</ol>
+
+</div>
+</div>
+
+<!-- IMAGENES -->
+<div class="row mb-4">
+
+<div class="col-md-6 text-center">
+<img src="{{ url_for('static', filename='dcp_equipo.jpg') }}"
+class="img-fluid rounded shadow">
+<p><b>Equipo DCP en campo</b></p>
+</div>
+
+<div class="col-md-6 text-center">
+<img src="{{ url_for('static', filename='dcp_ensayo.jpg') }}"
+class="img-fluid rounded shadow">
+<p><b>Ejecución del ensayo</b></p>
+</div>
+
+</div>
+
+<!-- FORMULAS -->
+<div class="card mb-4">
+<div class="card-body">
+
+<h3>Relaciones empleadas</h3>
+
+<p><b>Índice de Penetración Dinámica:</b></p>
+
+<p class="text-center fs-5">
+DCPI = Δ Profundidad / Δ Golpes
+</p>
+
+<p>
+Representa la penetración obtenida por cada golpe del martillo.
+</p>
+
+<p><b>Relación empírica para estimar CBR:</b></p>
+
+<p class="text-center fs-5">
+CBR = 292 / (DCPI)<sup>1.12</sup>
+</p>
+
+<p>
+donde DCPI se expresa en mm/golpe.
+</p>
+
+</div>
+</div>
+
+<!-- CALCULADORA -->
+<div class="card mb-5">
+<div class="card-body">
+
+<h3 class="text-center">Calculadora del Ensayo DCP</h3>
+
+<p class="text-center">
+Suba un archivo Excel con:
+</p>
+
+<ul>
+<li>Columna 1: Número de golpes</li>
+<li>Columna 2: Profundidad en cm</li>
+</ul>
+
+<form method="POST" enctype="multipart/form-data" class="text-center">
+<input type="file" name="archivo" required class="form-control mb-3">
+<button type="submit" class="btn btn-primary">
+Calcular resultados
+</button>
+</form>
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
